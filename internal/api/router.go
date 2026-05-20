@@ -38,6 +38,11 @@ func NewRouter(db *sql.DB) http.Handler {
 		r.Get("/api/alerts/{id}/comments", handleListComments(db))
 		r.Post("/api/alerts/{id}/comments", handleCreateComment(db))
 		r.Delete("/api/alerts/{id}/comments/{commentID}", handleDeleteComment(db))
+
+		r.Post("/api/schedule", handleCreateSchedule(db))
+		r.Get("/api/schedule/current", handleCurrentSchedule(db)) // must be before /{id}
+		r.Get("/api/schedule", handleListSchedule(db))
+		r.Delete("/api/schedule/{id}", handleDeleteSchedule(db))
 	})
 
 	return r
