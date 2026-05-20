@@ -33,6 +33,11 @@ func NewRouter(db *sql.DB) http.Handler {
 
 		r.Get("/api/alerts", handleListAlerts(db))
 		r.Get("/api/alerts/{id}", handleGetAlert(db))
+		r.Post("/api/alerts/{id}/acknowledge", handleAcknowledge(db))
+		r.Delete("/api/alerts/{id}/acknowledge", handleUnacknowledge(db))
+		r.Get("/api/alerts/{id}/comments", handleListComments(db))
+		r.Post("/api/alerts/{id}/comments", handleCreateComment(db))
+		r.Delete("/api/alerts/{id}/comments/{commentID}", handleDeleteComment(db))
 	})
 
 	return r
