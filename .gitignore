@@ -1,0 +1,27 @@
+# build output
+/terdut
+/terdut-server
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+# editor / OS
+.DS_Store
+*.swp
+*.swo
+*~
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# local tooling
+.claude/
+.graymatter/
+
+# Helm dependency downloads
+charts/terdut-server/charts/
+charts/terdut-server/Chart.lock

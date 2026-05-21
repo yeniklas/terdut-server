@@ -1,5 +1,7 @@
 package main
 
+var version = "dev"
+
 import (
 	"context"
 	"log"
@@ -40,7 +42,7 @@ func main() {
 	defer stop()
 
 	go func() {
-		log.Printf("listening on %s", cfg.Addr)
+		log.Printf("terdut-server %s listening on %s", version, cfg.Addr)
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			log.Fatalf("listen: %v", err)
 		}
