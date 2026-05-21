@@ -1,7 +1,5 @@
 package main
 
-var version = "dev"
-
 import (
 	"context"
 	"log"
@@ -14,6 +12,8 @@ import (
 	"github.com/yeniklas/terdut-server/internal/config"
 	"github.com/yeniklas/terdut-server/internal/db"
 )
+
+var version = "dev"
 
 func main() {
 	cfg := config.Load()
