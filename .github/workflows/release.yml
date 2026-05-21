@@ -95,9 +95,11 @@ jobs:
       - name: Update chart versions
         run: |
           VERSION="${{ github.ref_name }}"
-          CHART_VERSION="${VERSION#v}"
-          sed -i "s/^version:.*/version: ${CHART_VERSION}/" charts/terdut-server/Chart.yaml
-          sed -i "s/^appVersion:.*/appVersion: \"${VERSION}\"/" charts/terdut-server/Chart.yaml
+          if [[ "$VERSION" =~ ^v[0-9] ]]; then
+            CHART_VERSION="${VERSION#v}"
+            sed -i "s/^version:.*/version: ${CHART_VERSION}/" charts/terdut-server/Chart.yaml
+            sed -i "s/^appVersion:.*/appVersion: \"${VERSION}\"/" charts/terdut-server/Chart.yaml
+          fi
 
       - name: Run chart-releaser
         uses: helm/chart-releaser-action@v1.6.0
