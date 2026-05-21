@@ -1,0 +1,6 @@
+apiVersion: v2
+name: terdut-server
+description: A Helm chart for Terminal Duty — on-call alert management server
+type: application
+version: 0.1.0
+appVersion: "latest"
