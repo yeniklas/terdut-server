@@ -18,4 +18,6 @@ type Alert struct {
 	AcknowledgedByID   *int64     `json:"acknowledged_by_id,omitempty"`
 	AcknowledgedByUser *string    `json:"acknowledged_by,omitempty"`
 	AcknowledgedAt     *time.Time `json:"acknowledged_at,omitempty"`
+
+	ArchivedAt *time.Time `json:"archived_at,omitempty"`
 }
