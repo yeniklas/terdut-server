@@ -14,3 +14,10 @@ storage:
 service:
   type: ClusterIP
   port: 8080
+
+bootstrap:
+  enabled: true
+  username: admin
+  email: admin@example.com
+  # secretName overrides the default of <fullname>-admin-key
+  secretName: ""
