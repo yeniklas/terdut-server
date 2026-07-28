@@ -29,5 +29,10 @@ jobs:
 
       - name: Run chart-releaser
         uses: helm/chart-releaser-action@v1.6.0
+        with:
+          # A charts/** push without a Chart.yaml version bump would otherwise
+          # fail trying to re-release the current version. Tagged releases also
+          # publish the chart from release.yml, so the two can race.
+          skip_existing: true
         env:
           CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
