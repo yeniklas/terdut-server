@@ -160,8 +160,9 @@ func handleStatsByDay(db *sql.DB) http.HandlerFunc {
 }
 
 // statsFilter builds a WHERE clause and args from optional ?from and ?to query params.
+// Archived alerts are always excluded, matching the default GET /api/alerts view.
 func statsFilter(q url.Values) (where string, args []any) {
-	clauses := []string{}
+	clauses := []string{"archived_at IS NULL"}
 	if from := q.Get("from"); from != "" {
 		if t, err := time.Parse("2006-01-02", from); err == nil {
 			clauses = append(clauses, "received_at >= ?")
@@ -173,9 +174,6 @@ func statsFilter(q url.Values) (where string, args []any) {
 			clauses = append(clauses, "received_at < ?")
 			args = append(args, t.UTC().AddDate(0, 0, 1).Unix())
 		}
-	}
-	if len(clauses) == 0 {
-		return "1=1", args
 	}
 	return strings.Join(clauses, " AND "), args
 }

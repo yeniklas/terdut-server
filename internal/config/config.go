@@ -9,6 +9,11 @@ type Config struct {
 	Addr         string
 	DBPath       string
 	ArchiveAfter time.Duration
+
+	// StaleAfter is how long a firing alert may go without a refreshing webhook
+	// before the sweeper treats it as resolved. It must exceed Alertmanager's
+	// repeat_interval (default 4h), which is what refreshes the alert.
+	StaleAfter time.Duration
 }
 
 func Load() Config {
@@ -26,5 +31,11 @@ func Load() Config {
 			archiveAfter = d
 		}
 	}
-	return Config{Addr: addr, DBPath: dbPath, ArchiveAfter: archiveAfter}
+	staleAfter := 6 * time.Hour
+	if s := os.Getenv("TERDUT_STALE_AFTER"); s != "" {
+		if d, err := time.ParseDuration(s); err == nil {
+			staleAfter = d
+		}
+	}
+	return Config{Addr: addr, DBPath: dbPath, ArchiveAfter: archiveAfter, StaleAfter: staleAfter}
 }

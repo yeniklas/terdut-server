@@ -15,6 +15,13 @@ service:
   type: ClusterIP
   port: 8080
 
+sweeper:
+  # How long a firing alert may go without a refreshing webhook before it is
+  # treated as resolved. Must exceed your Alertmanager repeat_interval.
+  staleAfter: 6h
+  # How long a resolved alert stays in the default list before auto-archiving.
+  archiveAfter: 168h
+
 bootstrap:
   enabled: true
   username: admin
