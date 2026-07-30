@@ -79,6 +79,10 @@ func handleAlertmanagerWebhook(db *sql.DB) http.HandlerFunc {
 					starts_at         = excluded.starts_at,
 					ends_at           = excluded.ends_at,
 					generator_url     = excluded.generator_url,
+					-- Load-bearing: advancing received_at on every accepted
+					-- payload, re-sends included, is the documented liveness
+					-- heartbeat clients and the sweeper both read. Removing it
+					-- is a breaking API change — see models.Alert.ReceivedAt.
 					received_at       = excluded.received_at,
 					resolution_source = excluded.resolution_source,
 					-- A re-fire makes the alert current again, so it leaves the archive.
