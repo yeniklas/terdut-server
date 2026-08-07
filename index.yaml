@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   terdut-server:
   - apiVersion: v2
+    appVersion: v0.7.0
+    created: "2026-08-07T11:41:28.850569366Z"
+    description: A Helm chart for Terminal Duty — on-call alert management server
+    digest: e2b68c8896595a4e2b69d100e80cb527a10eaee4a0995338db0ac7abc21fd40b
+    name: terdut-server
+    type: application
+    urls:
+    - https://github.com/yeniklas/terdut-server/releases/download/terdut-server-0.7.0/terdut-server-0.7.0.tgz
+    version: 0.7.0
+  - apiVersion: v2
     appVersion: latest
     created: "2026-08-07T08:58:39.745958823Z"
     description: A Helm chart for Terminal Duty — on-call alert management server
@@ -61,4 +71,4 @@ entries:
     urls:
     - https://github.com/yeniklas/terdut-server/releases/download/terdut-server-0.1.0/terdut-server-0.1.0.tgz
     version: 0.1.0
-generated: "2026-08-07T08:58:39.745984851Z"
+generated: "2026-08-07T11:41:28.850601837Z"
