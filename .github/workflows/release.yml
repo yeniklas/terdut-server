@@ -112,18 +112,41 @@ jobs:
       - name: Install Helm
         uses: azure/setup-helm@v4
 
+      # This job is the only thing that publishes the chart, which is what keeps
+      # the published metadata honest. There used to be a second publisher --
+      # chart-release.yml, on every charts/** push to main -- and the two raced
+      # for the same chart version with different answers: this one stamps
+      # version and appVersion from the tag, that one took Chart.yaml verbatim,
+      # where appVersion is the hardcoded "latest". Whichever landed first won
+      # and skip_existing turned the loser into a no-op, so the metadata of a
+      # release depended on which runner was quicker. Chart 0.9.0 went out on
+      # 2026-08-08 reading appVersion "latest" that way.
+      #
+      # It could not be fixed by making both agree: the tag is pushed after the
+      # branch, so a workflow triggered by the main push cannot know the version
+      # it is about to be tagged with. One publisher, triggered by the tag.
+      #
+      # The cost is that the chart only ships with an app release. That is no
+      # real loss -- the sed below ties the chart version to the app version, so
+      # a chart-only change has no version of its own to be released under
+      # anyway. Chart fixes ride the next tag.
       - name: Update chart versions
         run: |
           VERSION="${{ github.ref_name }}"
-          if [[ "$VERSION" =~ ^v[0-9] ]]; then
-            CHART_VERSION="${VERSION#v}"
-            sed -i "s/^version:.*/version: ${CHART_VERSION}/" charts/terdut-server/Chart.yaml
-            sed -i "s/^appVersion:.*/appVersion: \"${VERSION}\"/" charts/terdut-server/Chart.yaml
+          if [[ ! "$VERSION" =~ ^v[0-9] ]]; then
+            echo "::error::refusing to publish a chart for non-version tag ${VERSION}"
+            exit 1
           fi
+          CHART_VERSION="${VERSION#v}"
+          sed -i "s/^version:.*/version: ${CHART_VERSION}/" charts/terdut-server/Chart.yaml
+          sed -i "s/^appVersion:.*/appVersion: \"${VERSION}\"/" charts/terdut-server/Chart.yaml
 
       - name: Run chart-releaser
         uses: helm/chart-releaser-action@v1.6.0
         with:
+          # Keeps a re-run of a failed release idempotent rather than failing on
+          # the chart that already went out. It is no longer papering over a
+          # race -- see above.
           skip_existing: true
         env:
           CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"

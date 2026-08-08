@@ -2,5 +2,10 @@ apiVersion: v2
 name: terdut-server
 description: A Helm chart for Terminal Duty — on-call alert management server
 type: application
+# These two are placeholders for a local `helm install ./charts/terdut-server`,
+# not the released values. release.yml rewrites both from the git tag when it
+# publishes, so the chart version always equals the app version. Bumping them by
+# hand does nothing for a release and is not needed before tagging.
+# "latest" is honest here: it matches image.tag in values.yaml.
 version: 0.9.0
 appVersion: "latest"
